@@ -15,6 +15,7 @@ kMirrors is a package. Using this tool requires manual modification of your proj
 ## Placing Mirrors in Editor
 
 ![alt text](https://github.com/Kink3d/kMirrors/wiki/Images/GettingStarted00.png?raw=true)
+
 _Placing Mirrors in Editor._
 
 To Place mirrors in the Editor either use the **Create** menu in the **Hierarchy** and select `kTools/Mirror` or use the **Add Component** menu to add the **Mirror** component via `kTools/Mirror`.
@@ -25,9 +26,19 @@ Mirror can be positioned and orientated using the objects transform like any oth
 
 To place mirrors at runtime simply use `AddComponent<Mirror>` and set values via the **Mirror** component's API. For more information see [Scripting API](https://github.com/Kink3d/kMirrors/wiki/Scripting-API).
 
-## Mirror
+## Accessing Reflections
 
 ![alt text](https://github.com/Kink3d/kMirrors/wiki/Images/GettingStarted01.png?raw=true)
+
+_Accessing reflections via kShadings Reflection Source property._
+
+To access mirror reflections as part of the physically based environment reflection calculations it is recommended you use [kShading](https://github.com/Kink3d/kShading). On both the **Lit** and **Toon Lit** shaders, if the **Environment Reflections** property is enabled, you can set the **Source** property to **Mirror** to use mirror reflections instead of environment probes. This shader will automatically sample the correct reflection texture (**Global** or **Local**) and apply it during the regular environment reflection calculations.
+
+If you do not wish to use [kShading](https://github.com/Kink3d/kShading) it is recommended you use **Shader Graph** to access mirror reflections. **Global** reflections can be accessed by a **Blackboard** **Texture2D** property with a **Reference Name** of `_ReflectionMap`. For **Local** reflections use `_LocalReflectionMap` as the **Reference Name**. Both of these textures should be sampled using a **Screen Position** node with **Mode** set to **Default** as the input to the **Sample Texture 2D** node's **UV** input port. 
+
+## Mirror
+
+![alt text](https://github.com/Kink3d/kMirrors/wiki/Images/GettingStarted02.png?raw=true)
 
 _Mirror component._
 
