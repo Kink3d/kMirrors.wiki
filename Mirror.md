@@ -5,16 +5,16 @@ Mirror instance **Component**. See [Getting started](https://github.com/Kink3d/k
 
 ## Public Properties
 
-**offest** (float [get]) - Offset value for oplique near clip plane.
+**offest** (float [get set]) - Offset value for oplique near clip plane.
 
-**layerMask** (LayerMask [get]) - Which layers should the Mirror render.
+**layerMask** (LayerMask [get set]) - Which layers should the Mirror render.
 
-**scope** (OutputScope [get]) - Global output renders to the global texture. Only one Mirror can be global. Local output renders to one texture per Mirror, this is set on all elements of the Renderers list.
+**scope** (OutputScope [get set]) - Global output renders to the global texture. Only one Mirror can be global. Local output renders to one texture per Mirror, this is set on all elements of the Renderers list.
 
-**renderers** (List Renderer [get]) - Renderers to set the reflection texture on.
+**renderers** (List Renderer [get set]) - Renderers to set the reflection texture on.
 
-**textureScale** (float [get]) - Scale value applied to the size of the source camera texture.
+**textureScale** (float [get set]) - Scale value applied to the size of the source camera texture.
 
-**allowHDR** (MirrorCameraOverride [get]) - Should reflections be rendered in HDR.
+**allowHDR** (MirrorCameraOverride [get set]) - Should reflections be rendered in HDR.
 
-**allowMSAA** (MirrorCameraOverride [get]) - Should reflections be resolved with MSAA.
+**allowMSAA** (MirrorCameraOverride [get set]) - Should reflections be resolved with MSAA.
